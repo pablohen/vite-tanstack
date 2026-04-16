@@ -1,7 +1,6 @@
 import {
 	Box,
 	ColorSchemeScript,
-	localStorageColorSchemeManager,
 	MantineProvider,
 	mantineHtmlProps,
 } from "@mantine/core";
@@ -16,15 +15,12 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
-import appCss from "../styles.css?url";
+
+import "@mantine/core/styles.css";
 
 interface MyRouterContext {
 	queryClient: QueryClient;
 }
-
-const themeColorSchemeManager = localStorageColorSchemeManager({
-	key: "theme",
-});
 
 const THEME_INIT_SCRIPT = `(function(){try{var stored=window.localStorage.getItem('theme');var mode=(stored==='light'||stored==='dark'||stored==='auto')?stored:'auto';var prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;var resolved=mode==='auto'?(prefersDark?'dark':'light'):mode;var root=document.documentElement;root.classList.remove('light','dark');root.classList.add(resolved);if(mode==='auto'){root.removeAttribute('data-theme')}else{root.setAttribute('data-theme',mode)}root.style.colorScheme=resolved;}catch(e){}})();`;
 
@@ -42,15 +38,17 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 				title: "Simpsons API",
 			},
 		],
-		links: [
-			{
-				rel: "stylesheet",
-				href: appCss,
-			},
-		],
 	}),
 	shellComponent: RootDocument,
 });
+
+function DemoShell({ children }: { children: React.ReactNode }) {
+	return (
+		<Box mih="100vh" p="md">
+			{children}
+		</Box>
+	);
+}
 
 function RootDocument({ children }: { children: React.ReactNode }) {
 	return (
@@ -62,22 +60,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				<HeadContent />
 			</head>
 			<body>
-				<MantineProvider
-					colorSchemeManager={themeColorSchemeManager}
-					defaultColorScheme="auto"
-				>
+				<MantineProvider defaultColorScheme="auto">
 					<Header />
-					<Box
-						mih="100vh"
-						p="md"
-						className="simpsons-demo-shell"
-						style={{
-							backgroundImage:
-								"radial-gradient(50% 50% at 90% 10%, rgba(255, 200, 0, 0.35) 0%, transparent 55%), radial-gradient(50% 50% at 10% 90%, rgba(30, 64, 175, 0.12) 0%, transparent 50%)",
-						}}
-					>
-						{children}
-					</Box>
+					<DemoShell>{children}</DemoShell>
 					<Footer />
 					<TanStackDevtools
 						config={{

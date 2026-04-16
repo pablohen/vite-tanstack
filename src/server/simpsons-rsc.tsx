@@ -1,3 +1,18 @@
+import {
+	Anchor,
+	Card,
+	Code,
+	Container,
+	Divider,
+	Group,
+	Image,
+	List,
+	Paper,
+	SimpleGrid,
+	Stack,
+	Text,
+	Title,
+} from "@mantine/core";
 import { createServerFn } from "@tanstack/react-start";
 import { renderServerComponent } from "@tanstack/react-start/rsc";
 
@@ -18,6 +33,16 @@ import {
 	SIMPSONS_API_BASE,
 	type SimpsonsCharacterSummary,
 } from "#/lib/simpsons-api";
+import { mantineRscUi } from "#/server/mantine-rsc-root";
+
+const cardHoverStyles = {
+	root: {
+		transition: "transform 160ms ease, box-shadow 160ms ease",
+		"&:hover": {
+			transform: "translateY(-2px)",
+		},
+	},
+} as const;
 
 /* —— Hub —— */
 
@@ -25,79 +50,113 @@ async function SimpsonsHubRsc() {
 	const data = await fetchApiRoot();
 
 	return (
-		<div className="page-wrap rsc-panel">
-			<div className="rsc-stack rsc-stack--center">
-				<p className="island-kicker">The Simpsons API</p>
-				<h1 className="display-title rsc-title">Springfield data</h1>
-				<p className="rsc-lede">
-					Explore every public endpoint from{" "}
-					<a
-						href="https://thesimpsonsapi.com/"
-						target="_blank"
-						rel="noreferrer"
+		<Container size="lg" py="xl">
+			<Stack gap="xl">
+				<Stack align="center" ta="center" gap="xs">
+					<Text size="xs" tt="uppercase" fw={700} c="teal">
+						The Simpsons API
+					</Text>
+					<Title order={1}>Springfield data</Title>
+					<Text maw={560} c="dimmed" size="sm">
+						Explore every public endpoint from{" "}
+						<Anchor
+							href="https://thesimpsonsapi.com/"
+							target="_blank"
+							rel="noreferrer"
+							size="sm"
+						>
+							thesimpsonsapi.com
+						</Anchor>{" "}
+						— characters, episodes, and locations with pagination.
+					</Text>
+				</Stack>
+
+				<SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="md">
+					<Card
+						component="a"
+						href="/characters"
+						padding="lg"
+						radius="md"
+						withBorder
+						shadow="sm"
+						styles={cardHoverStyles}
 					>
-						thesimpsonsapi.com
-					</a>{" "}
-					— characters, episodes, and locations with pagination.
-				</p>
-			</div>
+						<Title order={2} size="h5" mb="xs">
+							Characters
+						</Title>
+						<Text size="sm" c="dimmed">
+							Browse all characters with portraits, occupations, and phrases.
+						</Text>
+					</Card>
+					<Card
+						component="a"
+						href="/episodes"
+						padding="lg"
+						radius="md"
+						withBorder
+						shadow="sm"
+						styles={cardHoverStyles}
+					>
+						<Title order={2} size="h5" mb="xs">
+							Episodes
+						</Title>
+						<Text size="sm" c="dimmed">
+							Seasons, air dates, synopses, and episode artwork.
+						</Text>
+					</Card>
+					<Card
+						component="a"
+						href="/locations"
+						padding="lg"
+						radius="md"
+						withBorder
+						shadow="sm"
+						styles={cardHoverStyles}
+					>
+						<Title order={2} size="h5" mb="xs">
+							Locations
+						</Title>
+						<Text size="sm" c="dimmed">
+							Places in and around Springfield with images and descriptions.
+						</Text>
+					</Card>
+				</SimpleGrid>
 
-			<div className="rsc-hub-features">
-				<a
-					className="home-feature-card feature-card island-shell rsc-card-link"
-					href="/characters"
-				>
-					<h2>Characters</h2>
-					<p>Browse all characters with portraits, occupations, and phrases.</p>
-				</a>
-				<a
-					className="home-feature-card feature-card island-shell rsc-card-link"
-					href="/episodes"
-				>
-					<h2>Episodes</h2>
-					<p>Seasons, air dates, synopses, and episode artwork.</p>
-				</a>
-				<a
-					className="home-feature-card feature-card island-shell rsc-card-link"
-					href="/locations"
-				>
-					<h2>Locations</h2>
-					<p>Places in and around Springfield with images and descriptions.</p>
-				</a>
-			</div>
-
-			<div className="island-shell rsc-api-block">
-				<p className="rsc-api-block__label">
-					API base (<code className="rsc-code">{SIMPSONS_API_BASE}</code>)
-				</p>
-				<dl className="rsc-api-dl">
-					<div className="rsc-api-row">
-						<dt>characters</dt>
-						<dd>
-							<code className="rsc-code">{data.characters}</code>
-						</dd>
-					</div>
-					<div className="rsc-api-row">
-						<dt>episodes</dt>
-						<dd>
-							<code className="rsc-code">{data.episodes}</code>
-						</dd>
-					</div>
-					<div className="rsc-api-row">
-						<dt>locations</dt>
-						<dd>
-							<code className="rsc-code">{data.locations}</code>
-						</dd>
-					</div>
-				</dl>
-			</div>
-		</div>
+				<Paper withBorder p="md" radius="md" shadow="xs">
+					<Text size="sm" fw={600} mb="sm">
+						API base (<Code>{SIMPSONS_API_BASE}</Code>)
+					</Text>
+					<Stack gap="xs">
+						<Group justify="space-between" wrap="nowrap" gap="md">
+							<Text size="xs" c="dimmed" w={88} flex="0 0 auto">
+								characters
+							</Text>
+							<Code>{data.characters}</Code>
+						</Group>
+						<Group justify="space-between" wrap="nowrap" gap="md">
+							<Text size="xs" c="dimmed" w={88} flex="0 0 auto">
+								episodes
+							</Text>
+							<Code>{data.episodes}</Code>
+						</Group>
+						<Group justify="space-between" wrap="nowrap" gap="md">
+							<Text size="xs" c="dimmed" w={88} flex="0 0 auto">
+								locations
+							</Text>
+							<Code>{data.locations}</Code>
+						</Group>
+					</Stack>
+				</Paper>
+			</Stack>
+		</Container>
 	);
 }
 
 export const getHubRenderable = createServerFn({ method: "GET" }).handler(
 	async () => {
-		const Renderable = await renderServerComponent(<SimpsonsHubRsc />);
+		const Renderable = await renderServerComponent(
+			mantineRscUi(<SimpsonsHubRsc />),
+		);
 		return { Renderable };
 	},
 );
@@ -114,22 +173,26 @@ async function CharactersListTopRsc({
 	list: PaginatedResponse<SimpsonsCharacterSummary>;
 }) {
 	return (
-		<>
-			<a className="rsc-back-link" href="/">
+		<Stack gap="md">
+			<Anchor href="/" size="sm" fw={600}>
 				← Home
-			</a>
+			</Anchor>
 
-			<div className="rsc-stack rsc-stack--center rsc-stack--tight">
-				<p className="island-kicker">GET /api/characters</p>
-				<h1 className="display-title rsc-title">Characters</h1>
-				<p className="rsc-lede">
+			<Stack align="center" ta="center" gap="xs">
+				<Text size="xs" tt="uppercase" fw={700} c="teal">
+					GET /api/characters
+				</Text>
+				<Title order={1}>Characters</Title>
+				<Text maw={560} c="dimmed" size="sm">
 					Paginated list — open a card for full profile and phrases. Page is
-					stored in the URL as <code className="rsc-code">?page=</code>.
-				</p>
-			</div>
+					stored in the URL as <Code>?page=</Code>.
+				</Text>
+			</Stack>
 
-			<p className="rsc-meta">{list.count.toLocaleString()} characters</p>
-		</>
+			<Text ta="center" size="sm" c="dimmed" my="md">
+				{list.count.toLocaleString()} characters
+			</Text>
+		</Stack>
 	);
 }
 
@@ -141,33 +204,43 @@ async function CharactersListGridRsc({
 	list: PaginatedResponse<SimpsonsCharacterSummary>;
 }) {
 	return (
-		<div className="rsc-entity-grid">
+		<SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="md">
 			{list.results.map((c) => (
-				<a
+				<Card
 					key={c.id}
+					component="a"
 					href={`/characters/${c.id}${page > 1 ? `?page=${page}` : ""}`}
-					className="rsc-entity-card island-shell feature-card rsc-card-link"
+					padding="md"
+					radius="md"
+					withBorder
+					shadow="sm"
+					styles={cardHoverStyles}
 				>
-					<div className="rsc-entity-card__row">
-						<img
-							className="rsc-thumb"
+					<Group align="flex-start" wrap="nowrap" gap="md">
+						<Image
 							src={portraitUrl(c.id)}
 							alt=""
-							width={80}
-							height={80}
+							w={80}
+							h={80}
+							radius="md"
+							fit="cover"
 						/>
-						<div className="rsc-entity-card__body">
-							<p className="rsc-entity-card__title">{c.name}</p>
-							<p className="rsc-entity-card__muted">{c.occupation}</p>
-							<p className="rsc-entity-card__muted">
+						<Stack gap={4} style={{ minWidth: 0, flex: 1 }}>
+							<Text fw={600} size="sm" lh={1.3}>
+								{c.name}
+							</Text>
+							<Text size="xs" c="dimmed">
+								{c.occupation}
+							</Text>
+							<Text size="xs" c="dimmed">
 								{c.status}
 								{c.age != null ? ` · age ${c.age}` : ""}
-							</p>
-						</div>
-					</div>
-				</a>
+							</Text>
+						</Stack>
+					</Group>
+				</Card>
 			))}
-		</div>
+		</SimpleGrid>
 	);
 }
 
@@ -176,10 +249,10 @@ export const getCharactersListRenderable = createServerFn({ method: "GET" })
 	.handler(async ({ data }) => {
 		const list = await fetchCharactersPage(data.page);
 		const Top = await renderServerComponent(
-			<CharactersListTopRsc list={list} />,
+			mantineRscUi(<CharactersListTopRsc list={list} />),
 		);
 		const Grid = await renderServerComponent(
-			<CharactersListGridRsc page={data.page} list={list} />,
+			mantineRscUi(<CharactersListGridRsc page={data.page} list={list} />),
 		);
 		return { Top, Grid };
 	});
@@ -196,22 +269,26 @@ async function EpisodesListTopRsc({
 	list: PaginatedResponse<EpisodeSummary>;
 }) {
 	return (
-		<>
-			<a className="rsc-back-link" href="/">
+		<Stack gap="md">
+			<Anchor href="/" size="sm" fw={600}>
 				← Home
-			</a>
+			</Anchor>
 
-			<div className="rsc-stack rsc-stack--center rsc-stack--tight">
-				<p className="island-kicker">GET /api/episodes</p>
-				<h1 className="display-title rsc-title">Episodes</h1>
-				<p className="rsc-lede">
+			<Stack align="center" ta="center" gap="xs">
+				<Text size="xs" tt="uppercase" fw={700} c="teal">
+					GET /api/episodes
+				</Text>
+				<Title order={1}>Episodes</Title>
+				<Text maw={560} c="dimmed" size="sm">
 					Seasons, air dates, and synopses. Page is stored in the URL as{" "}
-					<code className="rsc-code">?page=</code>.
-				</p>
-			</div>
+					<Code>?page=</Code>.
+				</Text>
+			</Stack>
 
-			<p className="rsc-meta">{list.count.toLocaleString()} episodes</p>
-		</>
+			<Text ta="center" size="sm" c="dimmed" my="md">
+				{list.count.toLocaleString()} episodes
+			</Text>
+		</Stack>
 	);
 }
 
@@ -223,35 +300,43 @@ async function EpisodesListGridRsc({
 	list: PaginatedResponse<EpisodeSummary>;
 }) {
 	return (
-		<div className="rsc-entity-grid">
+		<SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="md">
 			{list.results.map((ep) => (
-				<a
+				<Card
 					key={ep.id}
+					component="a"
 					href={`/episodes/${ep.id}${page > 1 ? `?page=${page}` : ""}`}
-					className="rsc-entity-card island-shell feature-card rsc-card-link"
+					padding="md"
+					radius="md"
+					withBorder
+					shadow="sm"
+					styles={cardHoverStyles}
 				>
-					<div className="rsc-entity-card__row">
-						<img
-							className="rsc-thumb rsc-thumb--wide"
+					<Group align="flex-start" wrap="nowrap" gap="md">
+						<Image
 							src={episodeImageUrl(ep.id)}
 							alt=""
-							width={120}
-							height={80}
+							w={120}
+							h={80}
+							radius="md"
+							fit="cover"
 						/>
-						<div className="rsc-entity-card__body">
-							<p className="rsc-entity-card__title">{ep.name}</p>
-							<p className="rsc-entity-card__muted">
+						<Stack gap={4} style={{ minWidth: 0, flex: 1 }}>
+							<Text fw={600} size="sm" lh={1.3}>
+								{ep.name}
+							</Text>
+							<Text size="xs" c="dimmed">
 								S{ep.season}E{ep.episode_number}
 								{ep.airdate ? ` · ${ep.airdate}` : ""}
-							</p>
-							<p className="rsc-entity-card__muted rsc-clamp-2">
+							</Text>
+							<Text size="xs" c="dimmed" lineClamp={2}>
 								{ep.synopsis}
-							</p>
-						</div>
-					</div>
-				</a>
+							</Text>
+						</Stack>
+					</Group>
+				</Card>
 			))}
-		</div>
+		</SimpleGrid>
 	);
 }
 
@@ -259,9 +344,11 @@ export const getEpisodesListRenderable = createServerFn({ method: "GET" })
 	.inputValidator((data: { page: number }) => data)
 	.handler(async ({ data }) => {
 		const list = await fetchEpisodesPage(data.page);
-		const Top = await renderServerComponent(<EpisodesListTopRsc list={list} />);
+		const Top = await renderServerComponent(
+			mantineRscUi(<EpisodesListTopRsc list={list} />),
+		);
 		const Grid = await renderServerComponent(
-			<EpisodesListGridRsc page={data.page} list={list} />,
+			mantineRscUi(<EpisodesListGridRsc page={data.page} list={list} />),
 		);
 		return { Top, Grid };
 	});
@@ -278,22 +365,26 @@ async function LocationsListTopRsc({
 	list: PaginatedResponse<LocationSummary>;
 }) {
 	return (
-		<>
-			<a className="rsc-back-link" href="/">
+		<Stack gap="md">
+			<Anchor href="/" size="sm" fw={600}>
 				← Home
-			</a>
+			</Anchor>
 
-			<div className="rsc-stack rsc-stack--center rsc-stack--tight">
-				<p className="island-kicker">GET /api/locations</p>
-				<h1 className="display-title rsc-title">Locations</h1>
-				<p className="rsc-lede">
+			<Stack align="center" ta="center" gap="xs">
+				<Text size="xs" tt="uppercase" fw={700} c="teal">
+					GET /api/locations
+				</Text>
+				<Title order={1}>Locations</Title>
+				<Text maw={560} c="dimmed" size="sm">
 					Places in Springfield and beyond. Page is stored in the URL as{" "}
-					<code className="rsc-code">?page=</code>.
-				</p>
-			</div>
+					<Code>?page=</Code>.
+				</Text>
+			</Stack>
 
-			<p className="rsc-meta">{list.count.toLocaleString()} locations</p>
-		</>
+			<Text ta="center" size="sm" c="dimmed" my="md">
+				{list.count.toLocaleString()} locations
+			</Text>
+		</Stack>
 	);
 }
 
@@ -305,31 +396,39 @@ async function LocationsListGridRsc({
 	list: PaginatedResponse<LocationSummary>;
 }) {
 	return (
-		<div className="rsc-entity-grid">
+		<SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="md">
 			{list.results.map((loc) => (
-				<a
+				<Card
 					key={loc.id}
+					component="a"
 					href={`/locations/${loc.id}${page > 1 ? `?page=${page}` : ""}`}
-					className="rsc-entity-card island-shell feature-card rsc-card-link"
+					padding="md"
+					radius="md"
+					withBorder
+					shadow="sm"
+					styles={cardHoverStyles}
 				>
-					<div className="rsc-entity-card__row">
-						<img
-							className="rsc-thumb rsc-thumb--wide"
+					<Group align="flex-start" wrap="nowrap" gap="md">
+						<Image
 							src={locationImageUrl(loc.id)}
 							alt=""
-							width={120}
-							height={80}
+							w={120}
+							h={80}
+							radius="md"
+							fit="cover"
 						/>
-						<div className="rsc-entity-card__body">
-							<p className="rsc-entity-card__title">{loc.name}</p>
-							<p className="rsc-entity-card__muted rsc-clamp-3">
+						<Stack gap={4} style={{ minWidth: 0, flex: 1 }}>
+							<Text fw={600} size="sm" lh={1.3}>
+								{loc.name}
+							</Text>
+							<Text size="xs" c="dimmed" lineClamp={3}>
 								{[loc.town, loc.use].filter(Boolean).join(" · ")}
-							</p>
-						</div>
-					</div>
-				</a>
+							</Text>
+						</Stack>
+					</Group>
+				</Card>
 			))}
-		</div>
+		</SimpleGrid>
 	);
 }
 
@@ -338,10 +437,10 @@ export const getLocationsListRenderable = createServerFn({ method: "GET" })
 	.handler(async ({ data }) => {
 		const list = await fetchLocationsPage(data.page);
 		const Top = await renderServerComponent(
-			<LocationsListTopRsc list={list} />,
+			mantineRscUi(<LocationsListTopRsc list={list} />),
 		);
 		const Grid = await renderServerComponent(
-			<LocationsListGridRsc page={data.page} list={list} />,
+			mantineRscUi(<LocationsListGridRsc page={data.page} list={list} />),
 		);
 		return { Top, Grid };
 	});
@@ -359,64 +458,81 @@ async function CharacterDetailRsc({
 
 	if (invalid) {
 		return (
-			<div className="page-wrap rsc-panel rsc-panel--narrow">
-				<p className="rsc-muted">Invalid character id.</p>
-				<a className="rsc-inline-link" href={charactersPageHref(listPage)}>
-					Back to characters
-				</a>
-			</div>
+			<Container size="lg" py="xl">
+				<Container maw={720} mx="auto">
+					<Stack gap="md">
+						<Text c="dimmed">Invalid character id.</Text>
+						<Anchor href={charactersPageHref(listPage)} fw={600}>
+							Back to characters
+						</Anchor>
+					</Stack>
+				</Container>
+			</Container>
 		);
 	}
 
 	const data = await fetchCharacter(characterId);
 
 	return (
-		<div className="page-wrap rsc-panel rsc-panel--narrow">
-			<a className="rsc-back-link" href={charactersPageHref(listPage)}>
-				← All characters
-			</a>
+		<Container size="lg" py="xl">
+			<Container maw={720} mx="auto">
+				<Stack gap="md">
+					<Anchor href={charactersPageHref(listPage)} size="sm" fw={600}>
+						← All characters
+					</Anchor>
 
-			<article className="island-shell rsc-detail">
-				<p className="rsc-detail__endpoint">{`GET /api/characters/${data.id}`}</p>
-				<div className="rsc-detail__hero">
-					<img
-						className="rsc-detail__portrait"
-						src={portraitUrl(data.id)}
-						alt=""
-						width={200}
-						height={200}
-					/>
-					<div>
-						<h1 className="display-title rsc-detail__title">{data.name}</h1>
-						<p className="rsc-muted">
-							{data.occupation}
-							{data.age != null ? ` · ${data.age} years old` : ""}
-							{data.gender ? ` · ${data.gender}` : ""}
-							{data.status ? ` · ${data.status}` : ""}
-						</p>
-						{data.description ? (
-							<p className="rsc-detail__desc">{data.description}</p>
-						) : null}
-					</div>
-				</div>
+					<Paper withBorder p="lg" radius="lg" shadow="sm">
+						<Text size="xs" c="dimmed" mb="md">
+							{`GET /api/characters/${data.id}`}
+						</Text>
+						<Group align="flex-start" wrap="wrap" gap="lg">
+							<Image
+								src={portraitUrl(data.id)}
+								alt=""
+								w={200}
+								h={200}
+								radius="md"
+								fit="cover"
+								mx={{ base: "auto", sm: 0 }}
+							/>
+							<Stack gap="xs" style={{ flex: "1 1 240px" }}>
+								<Title order={1}>{data.name}</Title>
+								<Text size="sm" c="dimmed">
+									{data.occupation}
+									{data.age != null ? ` · ${data.age} years old` : ""}
+									{data.gender ? ` · ${data.gender}` : ""}
+									{data.status ? ` · ${data.status}` : ""}
+								</Text>
+								{data.description ? (
+									<Text size="sm" c="dimmed" lh={1.55}>
+										{data.description}
+									</Text>
+								) : null}
+							</Stack>
+						</Group>
 
-				{data.phrases.length > 0 ? (
-					<section className="rsc-phrases">
-						<h2 className="island-kicker">Phrases</h2>
-						<ul className="rsc-phrases__list">
-							{data.phrases.slice(0, 12).map((phrase) => (
-								<li key={phrase}>{phrase}</li>
-							))}
-						</ul>
-						{data.phrases.length > 12 ? (
-							<p className="rsc-muted rsc-phrases__more">
-								+{data.phrases.length - 12} more in the API response
-							</p>
+						{data.phrases.length > 0 ? (
+							<Stack gap="sm" mt="xl">
+								<Divider />
+								<Text size="xs" tt="uppercase" fw={700} c="teal">
+									Phrases
+								</Text>
+								<List size="sm" spacing="xs" c="dimmed">
+									{data.phrases.slice(0, 12).map((phrase) => (
+										<List.Item key={phrase}>{phrase}</List.Item>
+									))}
+								</List>
+								{data.phrases.length > 12 ? (
+									<Text size="xs" c="dimmed">
+										+{data.phrases.length - 12} more in the API response
+									</Text>
+								) : null}
+							</Stack>
 						) : null}
-					</section>
-				) : null}
-			</article>
-		</div>
+					</Paper>
+				</Stack>
+			</Container>
+		</Container>
 	);
 }
 
@@ -424,10 +540,12 @@ export const getCharacterDetailRenderable = createServerFn({ method: "GET" })
 	.inputValidator((data: { characterId: number; listPage: number }) => data)
 	.handler(async ({ data }) => {
 		const Renderable = await renderServerComponent(
-			<CharacterDetailRsc
-				characterId={data.characterId}
-				listPage={data.listPage}
-			/>,
+			mantineRscUi(
+				<CharacterDetailRsc
+					characterId={data.characterId}
+					listPage={data.listPage}
+				/>,
+			),
 		);
 		return { Renderable };
 	});
@@ -445,46 +563,60 @@ async function EpisodeDetailRsc({
 
 	if (invalid) {
 		return (
-			<div className="page-wrap rsc-panel rsc-panel--narrow">
-				<p className="rsc-muted">Invalid episode id.</p>
-				<a className="rsc-inline-link" href={episodesPageHref(listPage)}>
-					Back to episodes
-				</a>
-			</div>
+			<Container size="lg" py="xl">
+				<Container maw={720} mx="auto">
+					<Stack gap="md">
+						<Text c="dimmed">Invalid episode id.</Text>
+						<Anchor href={episodesPageHref(listPage)} fw={600}>
+							Back to episodes
+						</Anchor>
+					</Stack>
+				</Container>
+			</Container>
 		);
 	}
 
 	const data = await fetchEpisode(episodeId);
 
 	return (
-		<div className="page-wrap rsc-panel rsc-panel--narrow">
-			<a className="rsc-back-link" href={episodesPageHref(listPage)}>
-				← All episodes
-			</a>
+		<Container size="lg" py="xl">
+			<Container maw={720} mx="auto">
+				<Stack gap="md">
+					<Anchor href={episodesPageHref(listPage)} size="sm" fw={600}>
+						← All episodes
+					</Anchor>
 
-			<article className="island-shell rsc-detail">
-				<p className="rsc-detail__endpoint">{`GET /api/episodes/${data.id}`}</p>
-				<div className="rsc-detail__hero">
-					<img
-						className="rsc-detail__banner"
-						src={episodeImageUrl(data.id)}
-						alt=""
-						width={280}
-						height={180}
-					/>
-					<div>
-						<h1 className="display-title rsc-detail__title">{data.name}</h1>
-						<p className="rsc-muted">
-							Season {data.season}, episode {data.episode_number}
-							{data.airdate ? ` · aired ${data.airdate}` : ""}
-						</p>
-						{data.description ? (
-							<p className="rsc-detail__desc">{data.description}</p>
-						) : null}
-					</div>
-				</div>
-			</article>
-		</div>
+					<Paper withBorder p="lg" radius="lg" shadow="sm">
+						<Text size="xs" c="dimmed" mb="md">
+							{`GET /api/episodes/${data.id}`}
+						</Text>
+						<Group align="flex-start" wrap="wrap" gap="lg">
+							<Image
+								src={episodeImageUrl(data.id)}
+								alt=""
+								w={280}
+								h={180}
+								radius="md"
+								fit="cover"
+								mx={{ base: "auto", sm: 0 }}
+							/>
+							<Stack gap="xs" style={{ flex: "1 1 240px" }}>
+								<Title order={1}>{data.name}</Title>
+								<Text size="sm" c="dimmed">
+									Season {data.season}, episode {data.episode_number}
+									{data.airdate ? ` · aired ${data.airdate}` : ""}
+								</Text>
+								{data.description ? (
+									<Text size="sm" c="dimmed" lh={1.55}>
+										{data.description}
+									</Text>
+								) : null}
+							</Stack>
+						</Group>
+					</Paper>
+				</Stack>
+			</Container>
+		</Container>
 	);
 }
 
@@ -492,7 +624,12 @@ export const getEpisodeDetailRenderable = createServerFn({ method: "GET" })
 	.inputValidator((data: { episodeId: number; listPage: number }) => data)
 	.handler(async ({ data }) => {
 		const Renderable = await renderServerComponent(
-			<EpisodeDetailRsc episodeId={data.episodeId} listPage={data.listPage} />,
+			mantineRscUi(
+				<EpisodeDetailRsc
+					episodeId={data.episodeId}
+					listPage={data.listPage}
+				/>,
+			),
 		);
 		return { Renderable };
 	});
@@ -510,42 +647,56 @@ async function LocationDetailRsc({
 
 	if (invalid) {
 		return (
-			<div className="page-wrap rsc-panel rsc-panel--narrow">
-				<p className="rsc-muted">Invalid location id.</p>
-				<a className="rsc-inline-link" href={locationsPageHref(listPage)}>
-					Back to locations
-				</a>
-			</div>
+			<Container size="lg" py="xl">
+				<Container maw={720} mx="auto">
+					<Stack gap="md">
+						<Text c="dimmed">Invalid location id.</Text>
+						<Anchor href={locationsPageHref(listPage)} fw={600}>
+							Back to locations
+						</Anchor>
+					</Stack>
+				</Container>
+			</Container>
 		);
 	}
 
 	const data = await fetchLocation(locationId);
 
 	return (
-		<div className="page-wrap rsc-panel rsc-panel--narrow">
-			<a className="rsc-back-link" href={locationsPageHref(listPage)}>
-				← All locations
-			</a>
+		<Container size="lg" py="xl">
+			<Container maw={720} mx="auto">
+				<Stack gap="md">
+					<Anchor href={locationsPageHref(listPage)} size="sm" fw={600}>
+						← All locations
+					</Anchor>
 
-			<article className="island-shell rsc-detail">
-				<p className="rsc-detail__endpoint">{`GET /api/locations/${data.id}`}</p>
-				<div className="rsc-detail__hero">
-					<img
-						className="rsc-detail__banner"
-						src={locationImageUrl(data.id)}
-						alt=""
-						width={280}
-						height={180}
-					/>
-					<div>
-						<h1 className="display-title rsc-detail__title">{data.name}</h1>
-						{data.description ? (
-							<p className="rsc-detail__desc">{data.description}</p>
-						) : null}
-					</div>
-				</div>
-			</article>
-		</div>
+					<Paper withBorder p="lg" radius="lg" shadow="sm">
+						<Text size="xs" c="dimmed" mb="md">
+							{`GET /api/locations/${data.id}`}
+						</Text>
+						<Group align="flex-start" wrap="wrap" gap="lg">
+							<Image
+								src={locationImageUrl(data.id)}
+								alt=""
+								w={280}
+								h={180}
+								radius="md"
+								fit="cover"
+								mx={{ base: "auto", sm: 0 }}
+							/>
+							<Stack gap="xs" style={{ flex: "1 1 240px" }}>
+								<Title order={1}>{data.name}</Title>
+								{data.description ? (
+									<Text size="sm" c="dimmed" lh={1.55}>
+										{data.description}
+									</Text>
+								) : null}
+							</Stack>
+						</Group>
+					</Paper>
+				</Stack>
+			</Container>
+		</Container>
 	);
 }
 
@@ -553,10 +704,12 @@ export const getLocationDetailRenderable = createServerFn({ method: "GET" })
 	.inputValidator((data: { locationId: number; listPage: number }) => data)
 	.handler(async ({ data }) => {
 		const Renderable = await renderServerComponent(
-			<LocationDetailRsc
-				locationId={data.locationId}
-				listPage={data.listPage}
-			/>,
+			mantineRscUi(
+				<LocationDetailRsc
+					locationId={data.locationId}
+					listPage={data.listPage}
+				/>,
+			),
 		);
 		return { Renderable };
 	});

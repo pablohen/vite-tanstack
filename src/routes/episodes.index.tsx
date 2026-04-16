@@ -1,3 +1,4 @@
+import { Container, Stack } from "@mantine/core";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
 import { ListPaginator } from "#/components/ListPaginator";
@@ -35,21 +36,23 @@ function SimpsonsEpisodeListPage() {
 	const { EpisodesTop, EpisodesGrid, page, totalPages } = Route.useLoaderData();
 
 	return (
-		<div className="page-wrap rsc-panel">
-			{EpisodesTop}
-			<ListPaginator
-				page={page}
-				totalPages={totalPages}
-				basePath="/episodes"
-				ariaLabel="Episode pages — top"
-			/>
-			{EpisodesGrid}
-			<ListPaginator
-				page={page}
-				totalPages={totalPages}
-				basePath="/episodes"
-				ariaLabel="Episode pages — bottom"
-			/>
-		</div>
+		<Container size="lg" py="xl">
+			<Stack gap={0}>
+				{EpisodesTop}
+				<ListPaginator
+					page={page}
+					totalPages={totalPages}
+					basePath="/episodes"
+					ariaLabel="Episode pages — top"
+				/>
+				{EpisodesGrid}
+				<ListPaginator
+					page={page}
+					totalPages={totalPages}
+					basePath="/episodes"
+					ariaLabel="Episode pages — bottom"
+				/>
+			</Stack>
+		</Container>
 	);
 }

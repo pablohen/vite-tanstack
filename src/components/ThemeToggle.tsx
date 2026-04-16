@@ -1,4 +1,4 @@
-import { useMantineColorScheme } from "@mantine/core";
+import { Button, useMantineColorScheme } from "@mantine/core";
 import { useEffect, useState } from "react";
 
 type ThemeMode = "light" | "dark" | "auto";
@@ -72,14 +72,16 @@ export default function ThemeToggle() {
 			: `Theme mode: ${mode}. Click to switch mode.`;
 
 	return (
-		<button
+		<Button
 			type="button"
 			onClick={toggleMode}
 			aria-label={label}
 			title={label}
-			className="theme-toggle"
+			variant="default"
+			size="compact-sm"
+			radius="xl"
 		>
 			{mode === "auto" ? "Auto" : mode === "dark" ? "Dark" : "Light"}
-		</button>
+		</Button>
 	);
 }

@@ -1,3 +1,4 @@
+import { Container, Stack } from "@mantine/core";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
 import { ListPaginator } from "#/components/ListPaginator";
@@ -36,21 +37,23 @@ function SimpsonsLocationListPage() {
 		Route.useLoaderData();
 
 	return (
-		<div className="page-wrap rsc-panel">
-			{LocationsTop}
-			<ListPaginator
-				page={page}
-				totalPages={totalPages}
-				basePath="/locations"
-				ariaLabel="Location pages — top"
-			/>
-			{LocationsGrid}
-			<ListPaginator
-				page={page}
-				totalPages={totalPages}
-				basePath="/locations"
-				ariaLabel="Location pages — bottom"
-			/>
-		</div>
+		<Container size="lg" py="xl">
+			<Stack gap={0}>
+				{LocationsTop}
+				<ListPaginator
+					page={page}
+					totalPages={totalPages}
+					basePath="/locations"
+					ariaLabel="Location pages — top"
+				/>
+				{LocationsGrid}
+				<ListPaginator
+					page={page}
+					totalPages={totalPages}
+					basePath="/locations"
+					ariaLabel="Location pages — bottom"
+				/>
+			</Stack>
+		</Container>
 	);
 }

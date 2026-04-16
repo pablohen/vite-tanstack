@@ -1,4 +1,4 @@
-import { Group, Pagination } from "@mantine/core";
+import { Box, Group, Pagination } from "@mantine/core";
 import { useNavigate } from "@tanstack/react-router";
 
 export type ListPaginatorProps = {
@@ -22,14 +22,14 @@ export function ListPaginator({
 	}
 
 	return (
-		<div className="rsc-list-paginator">
+		<Box py="md">
 			<Group justify="center">
 				<Pagination
 					value={page}
 					onChange={(next) => {
 						navigate({
 							to: basePath,
-							search: { page: next <= 1 ? undefined : next },
+							search: { page: next <= 1 ? 1 : next },
 							replace: true,
 						});
 					}}
@@ -39,6 +39,6 @@ export function ListPaginator({
 					aria-label={ariaLabel}
 				/>
 			</Group>
-		</div>
+		</Box>
 	);
 }
