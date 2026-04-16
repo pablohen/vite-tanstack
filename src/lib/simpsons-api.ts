@@ -74,11 +74,6 @@ async function fetchJson<T>(url: string): Promise<T> {
 	return res.json() as Promise<T>;
 }
 
-export function cdnImageUrl(imagePath: string): string {
-	const path = imagePath.startsWith("/") ? imagePath : `/${imagePath}`;
-	return `${SIMPSONS_CDN_BASE}${path}`;
-}
-
 export async function fetchApiRoot(): Promise<SimpsonsApiRoot> {
 	return fetchJson<SimpsonsApiRoot>(SIMPSONS_API_BASE);
 }

@@ -108,15 +108,13 @@ function charactersPageHref(page: number) {
 	return page <= 1 ? "/characters" : `/characters?page=${page}`;
 }
 
-async function CharactersListRsc({
-	page,
+async function CharactersListTopRsc({
 	list,
 }: {
-	page: number;
 	list: PaginatedResponse<SimpsonsCharacterSummary>;
 }) {
 	return (
-		<div className="page-wrap rsc-panel">
+		<>
 			<a className="rsc-back-link" href="/">
 				← Home
 			</a>
@@ -131,65 +129,61 @@ async function CharactersListRsc({
 			</div>
 
 			<p className="rsc-meta">
-				{list.count.toLocaleString()} characters · page {page} of {list.pages}
+				{list.count.toLocaleString()} characters
 			</p>
+		</>
+	);
+}
 
-			<div className="rsc-entity-grid">
-				{list.results.map((c) => (
-					<a
-						key={c.id}
-						href={`/characters/${c.id}${page > 1 ? `?page=${page}` : ""}`}
-						className="rsc-entity-card island-shell feature-card rsc-card-link"
-					>
-						<div className="rsc-entity-card__row">
-							<img
-								className="rsc-thumb"
-								src={portraitUrl(c.id)}
-								alt=""
-								width={80}
-								height={80}
-							/>
-							<div className="rsc-entity-card__body">
-								<p className="rsc-entity-card__title">{c.name}</p>
-								<p className="rsc-entity-card__muted">{c.occupation}</p>
-								<p className="rsc-entity-card__muted">
-									{c.status}
-									{c.age != null ? ` · age ${c.age}` : ""}
-								</p>
-							</div>
+async function CharactersListGridRsc({
+	page,
+	list,
+}: {
+	page: number;
+	list: PaginatedResponse<SimpsonsCharacterSummary>;
+}) {
+	return (
+		<div className="rsc-entity-grid">
+			{list.results.map((c) => (
+				<a
+					key={c.id}
+					href={`/characters/${c.id}${page > 1 ? `?page=${page}` : ""}`}
+					className="rsc-entity-card island-shell feature-card rsc-card-link"
+				>
+					<div className="rsc-entity-card__row">
+						<img
+							className="rsc-thumb"
+							src={portraitUrl(c.id)}
+							alt=""
+							width={80}
+							height={80}
+						/>
+						<div className="rsc-entity-card__body">
+							<p className="rsc-entity-card__title">{c.name}</p>
+							<p className="rsc-entity-card__muted">{c.occupation}</p>
+							<p className="rsc-entity-card__muted">
+								{c.status}
+								{c.age != null ? ` · age ${c.age}` : ""}
+							</p>
 						</div>
-					</a>
-				))}
-			</div>
-
-			<nav className="rsc-pagination" aria-label="Character pages">
-				{page > 1 ? (
-					<a href={charactersPageHref(page - 1)}>Previous</a>
-				) : (
-					<span className="rsc-pagination__disabled">Previous</span>
-				)}
-				<span>
-					{page} / {list.pages}
-				</span>
-				{page < list.pages ? (
-					<a href={charactersPageHref(page + 1)}>Next</a>
-				) : (
-					<span className="rsc-pagination__disabled">Next</span>
-				)}
-			</nav>
+					</div>
+				</a>
+			))}
 		</div>
 	);
 }
 
-/** Only pass `page` — GET server-fn input is serialized on the wire; large `list` payloads cause 431 / missing Content-Type. */
 export const getCharactersListRenderable = createServerFn({ method: "GET" })
 	.inputValidator((data: { page: number }) => data)
 	.handler(async ({ data }) => {
 		const list = await fetchCharactersPage(data.page);
-		const Renderable = await renderServerComponent(
-			<CharactersListRsc page={data.page} list={list} />,
+		const Top = await renderServerComponent(
+			<CharactersListTopRsc list={list} />,
 		);
-		return { Renderable };
+		const Grid = await renderServerComponent(
+			<CharactersListGridRsc page={data.page} list={list} />,
+		);
+		return { Top, Grid };
 	});
 
 /* —— Episode list —— */
@@ -198,15 +192,13 @@ function episodesPageHref(page: number) {
 	return page <= 1 ? "/episodes" : `/episodes?page=${page}`;
 }
 
-async function EpisodesListRsc({
-	page,
+async function EpisodesListTopRsc({
 	list,
 }: {
-	page: number;
 	list: PaginatedResponse<EpisodeSummary>;
 }) {
 	return (
-		<div className="page-wrap rsc-panel">
+		<>
 			<a className="rsc-back-link" href="/">
 				← Home
 			</a>
@@ -221,54 +213,48 @@ async function EpisodesListRsc({
 			</div>
 
 			<p className="rsc-meta">
-				{list.count.toLocaleString()} episodes · page {page} of {list.pages}
+				{list.count.toLocaleString()} episodes
 			</p>
+		</>
+	);
+}
 
-			<div className="rsc-entity-grid">
-				{list.results.map((ep) => (
-					<a
-						key={ep.id}
-						href={`/episodes/${ep.id}${page > 1 ? `?page=${page}` : ""}`}
-						className="rsc-entity-card island-shell feature-card rsc-card-link"
-					>
-						<div className="rsc-entity-card__row">
-							<img
-								className="rsc-thumb rsc-thumb--wide"
-								src={episodeImageUrl(ep.id)}
-								alt=""
-								width={120}
-								height={80}
-							/>
-							<div className="rsc-entity-card__body">
-								<p className="rsc-entity-card__title">{ep.name}</p>
-								<p className="rsc-entity-card__muted">
-									S{ep.season}E{ep.episode_number}
-									{ep.airdate ? ` · ${ep.airdate}` : ""}
-								</p>
-								<p className="rsc-entity-card__muted rsc-clamp-2">
-									{ep.synopsis}
-								</p>
-							</div>
+async function EpisodesListGridRsc({
+	page,
+	list,
+}: {
+	page: number;
+	list: PaginatedResponse<EpisodeSummary>;
+}) {
+	return (
+		<div className="rsc-entity-grid">
+			{list.results.map((ep) => (
+				<a
+					key={ep.id}
+					href={`/episodes/${ep.id}${page > 1 ? `?page=${page}` : ""}`}
+					className="rsc-entity-card island-shell feature-card rsc-card-link"
+				>
+					<div className="rsc-entity-card__row">
+						<img
+							className="rsc-thumb rsc-thumb--wide"
+							src={episodeImageUrl(ep.id)}
+							alt=""
+							width={120}
+							height={80}
+						/>
+						<div className="rsc-entity-card__body">
+							<p className="rsc-entity-card__title">{ep.name}</p>
+							<p className="rsc-entity-card__muted">
+								S{ep.season}E{ep.episode_number}
+								{ep.airdate ? ` · ${ep.airdate}` : ""}
+							</p>
+							<p className="rsc-entity-card__muted rsc-clamp-2">
+								{ep.synopsis}
+							</p>
 						</div>
-					</a>
-				))}
-			</div>
-
-			<nav className="rsc-pagination" aria-label="Episode pages">
-				{page > 1 ? (
-					<a href={episodesPageHref(page - 1)}>Previous</a>
-				) : (
-					<span className="rsc-pagination__disabled">Previous</span>
-				)}
-				<span>
-					{page} / {list.pages}
-				</span>
-				{page < list.pages ? (
-					<a href={episodesPageHref(page + 1)}>Next</a>
-				) : (
-					<span className="rsc-pagination__disabled">Next</span>
-				)}
-			</nav>
+					</div>
+				</a>
+			))}
 		</div>
 	);
 }
@@ -277,10 +263,13 @@ export const getEpisodesListRenderable = createServerFn({ method: "GET" })
 	.inputValidator((data: { page: number }) => data)
 	.handler(async ({ data }) => {
 		const list = await fetchEpisodesPage(data.page);
-		const Renderable = await renderServerComponent(
-			<EpisodesListRsc page={data.page} list={list} />,
+		const Top = await renderServerComponent(
+			<EpisodesListTopRsc list={list} />,
 		);
-		return { Renderable };
+		const Grid = await renderServerComponent(
+			<EpisodesListGridRsc page={data.page} list={list} />,
+		);
+		return { Top, Grid };
 	});
 
 /* —— Location list —— */
@@ -289,15 +278,13 @@ function locationsPageHref(page: number) {
 	return page <= 1 ? "/locations" : `/locations?page=${page}`;
 }
 
-async function LocationsListRsc({
-	page,
+async function LocationsListTopRsc({
 	list,
 }: {
-	page: number;
 	list: PaginatedResponse<LocationSummary>;
 }) {
 	return (
-		<div className="page-wrap rsc-panel">
+		<>
 			<a className="rsc-back-link" href="/">
 				← Home
 			</a>
@@ -312,50 +299,44 @@ async function LocationsListRsc({
 			</div>
 
 			<p className="rsc-meta">
-				{list.count.toLocaleString()} locations · page {page} of {list.pages}
+				{list.count.toLocaleString()} locations
 			</p>
+		</>
+	);
+}
 
-			<div className="rsc-entity-grid">
-				{list.results.map((loc) => (
-					<a
-						key={loc.id}
-						href={`/locations/${loc.id}${page > 1 ? `?page=${page}` : ""}`}
-						className="rsc-entity-card island-shell feature-card rsc-card-link"
-					>
-						<div className="rsc-entity-card__row">
-							<img
-								className="rsc-thumb rsc-thumb--wide"
-								src={locationImageUrl(loc.id)}
-								alt=""
-								width={120}
-								height={80}
-							/>
-							<div className="rsc-entity-card__body">
-								<p className="rsc-entity-card__title">{loc.name}</p>
-								<p className="rsc-entity-card__muted rsc-clamp-3">
-									{[loc.town, loc.use].filter(Boolean).join(" · ")}
-								</p>
-							</div>
+async function LocationsListGridRsc({
+	page,
+	list,
+}: {
+	page: number;
+	list: PaginatedResponse<LocationSummary>;
+}) {
+	return (
+		<div className="rsc-entity-grid">
+			{list.results.map((loc) => (
+				<a
+					key={loc.id}
+					href={`/locations/${loc.id}${page > 1 ? `?page=${page}` : ""}`}
+					className="rsc-entity-card island-shell feature-card rsc-card-link"
+				>
+					<div className="rsc-entity-card__row">
+						<img
+							className="rsc-thumb rsc-thumb--wide"
+							src={locationImageUrl(loc.id)}
+							alt=""
+							width={120}
+							height={80}
+						/>
+						<div className="rsc-entity-card__body">
+							<p className="rsc-entity-card__title">{loc.name}</p>
+							<p className="rsc-entity-card__muted rsc-clamp-3">
+								{[loc.town, loc.use].filter(Boolean).join(" · ")}
+							</p>
 						</div>
-					</a>
-				))}
-			</div>
-
-			<nav className="rsc-pagination" aria-label="Location pages">
-				{page > 1 ? (
-					<a href={locationsPageHref(page - 1)}>Previous</a>
-				) : (
-					<span className="rsc-pagination__disabled">Previous</span>
-				)}
-				<span>
-					{page} / {list.pages}
-				</span>
-				{page < list.pages ? (
-					<a href={locationsPageHref(page + 1)}>Next</a>
-				) : (
-					<span className="rsc-pagination__disabled">Next</span>
-				)}
-			</nav>
+					</div>
+				</a>
+			))}
 		</div>
 	);
 }
@@ -364,10 +345,13 @@ export const getLocationsListRenderable = createServerFn({ method: "GET" })
 	.inputValidator((data: { page: number }) => data)
 	.handler(async ({ data }) => {
 		const list = await fetchLocationsPage(data.page);
-		const Renderable = await renderServerComponent(
-			<LocationsListRsc page={data.page} list={list} />,
+		const Top = await renderServerComponent(
+			<LocationsListTopRsc list={list} />,
 		);
-		return { Renderable };
+		const Grid = await renderServerComponent(
+			<LocationsListGridRsc page={data.page} list={list} />,
+		);
+		return { Top, Grid };
 	});
 
 /* —— Character detail —— */

@@ -1,5 +1,6 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
+import { ListPaginator } from "#/components/ListPaginator";
 import { fetchCharactersPage } from "#/lib/simpsons-api";
 import { parseSimpsonsListSearch } from "#/lib/simpsons-list-search";
 import { getCharactersListRenderable } from "#/server/simpsons-rsc";
@@ -18,15 +19,38 @@ export const Route = createFileRoute("/characters/")({
 				replace: true,
 			});
 		}
-		const { Renderable } = await getCharactersListRenderable({
+		const { Top, Grid } = await getCharactersListRenderable({
 			data: { page: deps.page },
 		});
-		return { Characters: Renderable };
+		return {
+			CharactersTop: Top,
+			CharactersGrid: Grid,
+			page: deps.page,
+			totalPages: list.pages,
+		};
 	},
 });
 
 function SimpsonsCharacterListPage() {
-	const { Characters } = Route.useLoaderData();
+	const { CharactersTop, CharactersGrid, page, totalPages } =
+		Route.useLoaderData();
 
-	return <>{Characters}</>;
+	return (
+		<div className="page-wrap rsc-panel">
+			{CharactersTop}
+			<ListPaginator
+				page={page}
+				totalPages={totalPages}
+				basePath="/characters"
+				ariaLabel="Character pages — top"
+			/>
+			{CharactersGrid}
+			<ListPaginator
+				page={page}
+				totalPages={totalPages}
+				basePath="/characters"
+				ariaLabel="Character pages — bottom"
+			/>
+		</div>
+	);
 }

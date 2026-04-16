@@ -1,5 +1,6 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
+import { ListPaginator } from "#/components/ListPaginator";
 import { fetchEpisodesPage } from "#/lib/simpsons-api";
 import { parseSimpsonsListSearch } from "#/lib/simpsons-list-search";
 import { getEpisodesListRenderable } from "#/server/simpsons-rsc";
@@ -18,15 +19,37 @@ export const Route = createFileRoute("/episodes/")({
 				replace: true,
 			});
 		}
-		const { Renderable } = await getEpisodesListRenderable({
+		const { Top, Grid } = await getEpisodesListRenderable({
 			data: { page: deps.page },
 		});
-		return { Episodes: Renderable };
+		return {
+			EpisodesTop: Top,
+			EpisodesGrid: Grid,
+			page: deps.page,
+			totalPages: list.pages,
+		};
 	},
 });
 
 function SimpsonsEpisodeListPage() {
-	const { Episodes } = Route.useLoaderData();
+	const { EpisodesTop, EpisodesGrid, page, totalPages } = Route.useLoaderData();
 
-	return <>{Episodes}</>;
+	return (
+		<div className="page-wrap rsc-panel">
+			{EpisodesTop}
+			<ListPaginator
+				page={page}
+				totalPages={totalPages}
+				basePath="/episodes"
+				ariaLabel="Episode pages — top"
+			/>
+			{EpisodesGrid}
+			<ListPaginator
+				page={page}
+				totalPages={totalPages}
+				basePath="/episodes"
+				ariaLabel="Episode pages — bottom"
+			/>
+		</div>
+	);
 }

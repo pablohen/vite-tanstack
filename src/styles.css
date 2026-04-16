@@ -146,15 +146,6 @@ code {
   padding: 2px 7px;
 }
 
-pre code {
-  border: 0;
-  background: transparent;
-  padding: 0;
-  border-radius: 0;
-  font-size: inherit;
-  color: inherit;
-}
-
 .page-wrap {
   width: min(1080px, calc(100% - 2rem));
   margin-inline: auto;
@@ -456,144 +447,10 @@ a {
   color: var(--sea-ink);
 }
 
-/* Home */
-.home {
-  padding: 3.5rem 1rem 2rem;
-}
-
-.home-hero {
-  position: relative;
-  overflow: hidden;
-  border-radius: 2rem;
-  padding: 2.5rem 1.5rem;
-}
-
-@media (min-width: 640px) {
-  .home-hero {
-    padding: 3.5rem 2.5rem;
-  }
-}
-
-.home-hero__glow--tl {
-  pointer-events: none;
-  position: absolute;
-  left: -5rem;
-  top: -6rem;
-  height: 14rem;
-  width: 14rem;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(79, 184, 178, 0.32), transparent 66%);
-}
-
-.home-hero__glow--br {
-  pointer-events: none;
-  position: absolute;
-  right: -5rem;
-  bottom: -5rem;
-  height: 14rem;
-  width: 14rem;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(47, 106, 74, 0.18), transparent 66%);
-}
-
-.home-hero__kicker {
-  margin-bottom: 0.75rem;
-}
-
-.home-title {
-  margin-bottom: 1.25rem;
-  max-width: 48rem;
-  font-size: 2.25rem;
-  line-height: 1.02;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  color: var(--sea-ink);
-}
-
-@media (min-width: 640px) {
-  .home-title {
-    font-size: 3.75rem;
-  }
-}
-
-.home-lede {
-  margin-bottom: 2rem;
-  max-width: 42rem;
-  font-size: 1rem;
-  color: var(--sea-ink-soft);
-}
-
-@media (min-width: 640px) {
-  .home-lede {
-    font-size: 1.125rem;
-  }
-}
-
-.home-cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.btn-home-primary {
-  border-radius: 9999px;
-  border: 1px solid rgba(50, 143, 151, 0.3);
-  background: rgba(79, 184, 178, 0.14);
-  padding: 0.625rem 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--lagoon-deep);
-  text-decoration: none;
-  transition:
-    transform 180ms ease,
-    background-color 180ms ease;
-}
-
-.btn-home-primary:hover {
-  transform: translateY(-2px);
-  background: rgba(79, 184, 178, 0.24);
-}
-
-.btn-home-secondary {
-  border-radius: 9999px;
-  border: 1px solid rgba(23, 58, 64, 0.2);
-  background: rgba(255, 255, 255, 0.5);
-  padding: 0.625rem 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--sea-ink);
-  text-decoration: none;
-  transition:
-    transform 180ms ease,
-    border-color 180ms ease;
-}
-
-.btn-home-secondary:hover {
-  transform: translateY(-2px);
-  border-color: rgba(23, 58, 64, 0.35);
-}
-
-.home-features {
-  margin-top: 2rem;
-  display: grid;
-  gap: 1rem;
-}
-
+/* Hub feature cards (RSC home + shared tokens) */
 .home-feature-card {
   border-radius: 1rem;
   padding: 1.25rem;
-}
-
-@media (min-width: 640px) {
-  .home-features {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .home-features {
-    grid-template-columns: repeat(4, 1fr);
-  }
 }
 
 .home-feature-card h2 {
@@ -609,29 +466,7 @@ a {
   color: var(--sea-ink-soft);
 }
 
-.home-quickstart {
-  margin-top: 2rem;
-  border-radius: 1rem;
-  padding: 1.5rem;
-}
-
-.home-quickstart .island-kicker {
-  margin-bottom: 0.5rem;
-}
-
-.home-quickstart ul {
-  margin: 0;
-  list-style: disc;
-  padding-left: 1.25rem;
-  font-size: 0.875rem;
-  color: var(--sea-ink-soft);
-}
-
-.home-quickstart li + li {
-  margin-top: 0.5rem;
-}
-
-/* RSC (server-rendered) Simpsons views — semantic HTML + tokens */
+/* RSC — Simpsons views */
 .rsc-panel {
   padding: 2rem 0;
 }
@@ -825,28 +660,8 @@ a {
   overflow: hidden;
 }
 
-.rsc-pagination {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 1.5rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.rsc-pagination a {
-  color: var(--lagoon-deep);
-  text-decoration: none;
-}
-
-.rsc-pagination a:hover {
-  text-decoration: underline;
-}
-
-.rsc-pagination__disabled {
-  color: var(--sea-ink-soft);
-  opacity: 0.5;
+.rsc-list-paginator {
+  margin: 1.25rem 0;
 }
 
 .rsc-muted {
@@ -917,47 +732,6 @@ a {
 .rsc-phrases__more {
   margin: 0.5rem 0 0;
   font-size: 0.8rem;
-}
-
-/* About */
-.about-page {
-  padding: 0 1rem 3rem;
-}
-
-.about-section {
-  border-radius: 1rem;
-  padding: 1.5rem;
-}
-
-@media (min-width: 640px) {
-  .about-section {
-    padding: 2rem;
-  }
-}
-
-.about-section .island-kicker {
-  margin-bottom: 0.5rem;
-}
-
-.about-title {
-  margin-bottom: 0.75rem;
-  font-size: 2.25rem;
-  font-weight: 700;
-  color: var(--sea-ink);
-}
-
-@media (min-width: 640px) {
-  .about-title {
-    font-size: 3rem;
-  }
-}
-
-.about-body {
-  margin: 0;
-  max-width: 48rem;
-  font-size: 1rem;
-  line-height: 2rem;
-  color: var(--sea-ink-soft);
 }
 
 /* Simpsons demo layout shell */
