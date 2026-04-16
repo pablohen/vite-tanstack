@@ -128,9 +128,7 @@ async function CharactersListTopRsc({
 				</p>
 			</div>
 
-			<p className="rsc-meta">
-				{list.count.toLocaleString()} characters
-			</p>
+			<p className="rsc-meta">{list.count.toLocaleString()} characters</p>
 		</>
 	);
 }
@@ -212,9 +210,7 @@ async function EpisodesListTopRsc({
 				</p>
 			</div>
 
-			<p className="rsc-meta">
-				{list.count.toLocaleString()} episodes
-			</p>
+			<p className="rsc-meta">{list.count.toLocaleString()} episodes</p>
 		</>
 	);
 }
@@ -263,9 +259,7 @@ export const getEpisodesListRenderable = createServerFn({ method: "GET" })
 	.inputValidator((data: { page: number }) => data)
 	.handler(async ({ data }) => {
 		const list = await fetchEpisodesPage(data.page);
-		const Top = await renderServerComponent(
-			<EpisodesListTopRsc list={list} />,
-		);
+		const Top = await renderServerComponent(<EpisodesListTopRsc list={list} />);
 		const Grid = await renderServerComponent(
 			<EpisodesListGridRsc page={data.page} list={list} />,
 		);
@@ -298,9 +292,7 @@ async function LocationsListTopRsc({
 				</p>
 			</div>
 
-			<p className="rsc-meta">
-				{list.count.toLocaleString()} locations
-			</p>
+			<p className="rsc-meta">{list.count.toLocaleString()} locations</p>
 		</>
 	);
 }

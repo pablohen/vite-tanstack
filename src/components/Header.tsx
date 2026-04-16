@@ -48,6 +48,7 @@ export default function Header() {
 				<div className="site-header__links">
 					<Link
 						to="/characters"
+						search={{ page: 1 }}
 						className="nav-link"
 						activeProps={{ className: "nav-link is-active" }}
 						activeOptions={{ exact: false, includeSearch: false }}
@@ -56,6 +57,7 @@ export default function Header() {
 					</Link>
 					<Link
 						to="/episodes"
+						search={{ page: 1 }}
 						className="nav-link"
 						activeProps={{ className: "nav-link is-active" }}
 						activeOptions={{ exact: false, includeSearch: false }}
@@ -64,6 +66,7 @@ export default function Header() {
 					</Link>
 					<Link
 						to="/locations"
+						search={{ page: 1 }}
 						className="nav-link"
 						activeProps={{ className: "nav-link is-active" }}
 						activeOptions={{ exact: false, includeSearch: false }}

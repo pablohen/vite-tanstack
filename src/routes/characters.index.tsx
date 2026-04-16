@@ -15,7 +15,7 @@ export const Route = createFileRoute("/characters/")({
 		if (list.pages >= 1 && deps.page > list.pages) {
 			throw redirect({
 				to: "/characters",
-				search: { page: list.pages <= 1 ? undefined : list.pages },
+				search: { page: list.pages <= 1 ? 1 : list.pages },
 				replace: true,
 			});
 		}
