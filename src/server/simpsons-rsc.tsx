@@ -7,6 +7,7 @@ import {
 	Group,
 	Image,
 	List,
+	ListItem,
 	Paper,
 	SimpleGrid,
 	Stack,
@@ -197,10 +198,8 @@ async function CharactersListTopRsc({
 }
 
 async function CharactersListGridRsc({
-	page,
 	list,
 }: {
-	page: number;
 	list: PaginatedResponse<SimpsonsCharacterSummary>;
 }) {
 	return (
@@ -209,7 +208,7 @@ async function CharactersListGridRsc({
 				<Card
 					key={c.id}
 					component="a"
-					href={`/characters/${c.id}${page > 1 ? `?page=${page}` : ""}`}
+					href={`/characters/${c.id}`}
 					padding="md"
 					radius="md"
 					withBorder
@@ -252,7 +251,7 @@ export const getCharactersListRenderable = createServerFn({ method: "GET" })
 			mantineRscUi(<CharactersListTopRsc list={list} />),
 		);
 		const Grid = await renderServerComponent(
-			mantineRscUi(<CharactersListGridRsc page={data.page} list={list} />),
+			mantineRscUi(<CharactersListGridRsc list={list} />),
 		);
 		return { Top, Grid };
 	});
@@ -293,10 +292,8 @@ async function EpisodesListTopRsc({
 }
 
 async function EpisodesListGridRsc({
-	page,
 	list,
 }: {
-	page: number;
 	list: PaginatedResponse<EpisodeSummary>;
 }) {
 	return (
@@ -305,7 +302,7 @@ async function EpisodesListGridRsc({
 				<Card
 					key={ep.id}
 					component="a"
-					href={`/episodes/${ep.id}${page > 1 ? `?page=${page}` : ""}`}
+					href={`/episodes/${ep.id}`}
 					padding="md"
 					radius="md"
 					withBorder
@@ -348,7 +345,7 @@ export const getEpisodesListRenderable = createServerFn({ method: "GET" })
 			mantineRscUi(<EpisodesListTopRsc list={list} />),
 		);
 		const Grid = await renderServerComponent(
-			mantineRscUi(<EpisodesListGridRsc page={data.page} list={list} />),
+			mantineRscUi(<EpisodesListGridRsc list={list} />),
 		);
 		return { Top, Grid };
 	});
@@ -389,10 +386,8 @@ async function LocationsListTopRsc({
 }
 
 async function LocationsListGridRsc({
-	page,
 	list,
 }: {
-	page: number;
 	list: PaginatedResponse<LocationSummary>;
 }) {
 	return (
@@ -401,7 +396,7 @@ async function LocationsListGridRsc({
 				<Card
 					key={loc.id}
 					component="a"
-					href={`/locations/${loc.id}${page > 1 ? `?page=${page}` : ""}`}
+					href={`/locations/${loc.id}`}
 					padding="md"
 					radius="md"
 					withBorder
@@ -440,7 +435,7 @@ export const getLocationsListRenderable = createServerFn({ method: "GET" })
 			mantineRscUi(<LocationsListTopRsc list={list} />),
 		);
 		const Grid = await renderServerComponent(
-			mantineRscUi(<LocationsListGridRsc page={data.page} list={list} />),
+			mantineRscUi(<LocationsListGridRsc list={list} />),
 		);
 		return { Top, Grid };
 	});
@@ -518,15 +513,10 @@ async function CharacterDetailRsc({
 									Phrases
 								</Text>
 								<List size="sm" spacing="xs" c="dimmed">
-									{data.phrases.slice(0, 12).map((phrase) => (
-										<List.Item key={phrase}>{phrase}</List.Item>
+									{data.phrases.map((phrase) => (
+										<ListItem key={phrase}>{phrase}</ListItem>
 									))}
 								</List>
-								{data.phrases.length > 12 ? (
-									<Text size="xs" c="dimmed">
-										+{data.phrases.length - 12} more in the API response
-									</Text>
-								) : null}
 							</Stack>
 						) : null}
 					</Paper>

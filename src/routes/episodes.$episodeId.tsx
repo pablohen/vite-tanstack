@@ -1,13 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { parseSimpsonsListSearch } from "#/lib/simpsons-list-search";
 import { getEpisodeDetailRenderable } from "#/server/simpsons-rsc";
 
 export const Route = createFileRoute("/episodes/$episodeId")({
-	validateSearch: (search: Record<string, unknown>) =>
-		parseSimpsonsListSearch(search),
 	component: SimpsonsEpisodeDetailPage,
-	loaderDeps: ({ search }) => ({ listPage: search.page }),
+	loaderDeps: () => ({ listPage: 1 }),
 	loader: async ({ deps, params }) => {
 		const episodeId = Number.parseInt(params.episodeId, 10);
 		const { Renderable } = await getEpisodeDetailRenderable({
